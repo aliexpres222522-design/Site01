@@ -95,14 +95,14 @@
 
   <script>
     const subjects = [
-      {title:'Вища Математика', icon:'➗', desc:'Ірина Ніколенко.', link:'https://us02web.zoom.us/j/89674227708'},
-
+      {title:'Вища Математика', icon:'➗', desc:'Ірина Ніколенко.', links:{
+          zoom:'https://us02web.zoom.us/j/89674227708',
+          practice:'https://meet.google.com/obx-ifnq-rzb' // при необходимости поменяй ссылку на практику
+      }},
       {title:'Алгоритмізація', icon:'💻', desc:'Алгоритмізація та програмування. Лекційні заняття.', 
        links:{meet:'https://meet.google.com/ura-aign-agn', discord:'https://discord.gg/example'}},
-
       {title:'Університетські студії', icon:'📄', desc:'Університетські студії та вступ до комп*ютерних наук Лекція Узлов Д.Ю.', 
        links:{meet:'https://meet.google.com/wnu-syuj-kbs', discord:'https://meet.google.com/wnu-syuj-kbs'}},
-
       {title:'Історія України', icon:'📜', desc:'Чугуєнко М.В.', link:'https://us02web.zoom.us/j/87566300750?pwd=MRyIvYmqWoBkblMbakh6kv78ARlP0T.1'},
       {title:'Дискретна математика', icon:'⚛️', desc:'Селютін Дмитро Дмитрович.', link:'https://us02web.zoom.us/j/81680788154?pwd=IlfFdHAnLhE3PpmgpQWaOXDFlm2hDi.1'},
       {title:'Кураторська година', icon:'📚', desc:'Час який проводимо з нашим куратором Ірина Карась', link:'https://us02web.zoom.us/j/8025935050?pwd=ZGREWlZlZHFUbU11d01VQXRpY3V6dz09'},
@@ -114,9 +114,22 @@
 
     const grid = document.getElementById('grid');
     function createCard(subject){
-      const el = document.createElement('article');el.className='card';
+      const el = document.createElement('article'); el.className='card';
+      
       if(subject.links){
-        if(subject.title === 'Університетські студії'){
+        if(subject.title === 'Вища Математика'){
+          el.innerHTML = `
+            <div class="badge"><span class="icon">${subject.icon}</span><span>Предмет</span></div>
+            <h3>${subject.title}</h3>
+            <p>${subject.desc}</p>
+            <div class="actions">
+              <div class="btn-label">Лекція: Nikolenko1</div>
+              <button class="btn" data-link="${subject.links.zoom}">Приєднатись</button>
+              <div class="btn-label">Практика</div>
+              <button class="btn" data-link="${subject.links.practice}">Приєднатись</button>
+              <button class="btn secondary">Додатково</button>
+            </div>`;
+        } else if(subject.title === 'Університетські студії'){
           el.innerHTML = `
             <div class="badge"><span class="icon">${subject.icon}</span><span>Предмет</span></div>
             <h3>${subject.title}</h3>
@@ -151,9 +164,10 @@
             <button class="btn secondary">Додатково</button>
           </div>`;
       }
-      
+
       return el;
     }
+
     function render(list){grid.innerHTML='';list.forEach(s=>grid.appendChild(createCard(s)));}
 
     document.getElementById('search').addEventListener('input', e=>{
